@@ -14,7 +14,7 @@ require_once "db_connect.php";
 $task_id = $_GET['id'] ?? 0;
 $user_id = $_SESSION["id"];
 
-// 1. Récupérer les catégories de l'utilisateur
+// Récupérer les catégories
 function get_user_categories($conn, $user_id) {
     $categories = [];
     $sql = "SELECT id, name FROM categories WHERE user_id = ? OR user_id = 0 ORDER BY name ASC";
@@ -31,7 +31,7 @@ function get_user_categories($conn, $user_id) {
 }
 $categories = get_user_categories($conn, $user_id);
 
-// 2. Récupérer les données de la tâche
+// Récupérer les données de la tâche
 $task = null;
 if ($task_id > 0) {
     $sql = "SELECT title, description, due_date, category_id FROM tasks WHERE id = ? AND user_id = ?";
@@ -52,14 +52,14 @@ if (!$task) {
     exit;
 }
 
-// Définir les variables du formulaire
+// Les variables du formulaire
 $title = $task['title'];
 $description = $task['description'];
 $due_date = $task['due_date'];
 $category_id = $task['category_id'];
 $title_err = "";
 
-// 3. Traitement du formulaire de modification
+// Formulaire de modification
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     // Valider le titre
@@ -98,7 +98,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 echo "Oops! Quelque chose s'est mal passé lors de la mise à jour. Veuillez réessayer plus tard.";
             }
 
-            // Fermer l'instruction
+        
             $stmt->close();
         }
     }

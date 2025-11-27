@@ -1,5 +1,4 @@
 <?php
-// Démarrer la session
 session_start();
 
 // Vérifier si l'utilisateur est connecté, sinon le rediriger vers la page de connexion

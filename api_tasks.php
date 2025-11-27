@@ -1,5 +1,5 @@
 <?php
-// Fichier api_tasks.php - Gère les requêtes AJAX pour les tâches
+
 
 session_start();
 header('Content-Type: application/json');
@@ -16,12 +16,12 @@ require_once "db_connect.php";
 $user_id = $_SESSION["id"];
 $method = $_SERVER['REQUEST_METHOD'];
 
-// Récupérer les données JSON pour les méthodes POST, PUT, DELETE
+// Récupérer les données JSON 
 $data = json_decode(file_get_contents("php://input"), true);
 
 switch ($method) {
     case 'POST':
-        // Gérer l'ajout de tâche (via AJAX)
+        
         if (isset($data['action']) && $data['action'] === 'add') {
             $title = trim($data['title'] ?? '');
             $description = trim($data['description'] ?? '');
@@ -50,7 +50,8 @@ switch ($method) {
         break;
 
     case 'PUT':
-        // Gérer la modification de tâche (via AJAX)
+        
+
         if (isset($data['action']) && $data['action'] === 'edit') {
             $task_id = $data['id'] ?? 0;
             $title = trim($data['title'] ?? '');
@@ -76,7 +77,8 @@ switch ($method) {
                 $stmt->close();
             }
         }
-        // Gérer le basculement d'état (complété/incomplet)
+        
+
         if (isset($data['action']) && $data['action'] === 'toggle') {
             $task_id = $data['id'] ?? 0;
             $is_completed = $data['is_completed'] ?? 0;
@@ -102,7 +104,7 @@ switch ($method) {
         break;
 
     case 'DELETE':
-        // Gérer la suppression de tâche (via AJAX)
+        
         if (isset($data['action']) && $data['action'] === 'delete') {
             $task_id = $data['id'] ?? 0;
 

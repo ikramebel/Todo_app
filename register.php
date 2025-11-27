@@ -59,7 +59,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
 }
 
-// HTML pour le formulaire d'enregistrement
+// formulaire d'enregistrement
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -72,7 +72,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <div class="container">
         <h2>Inscription</h2>
         <?php
-        // Afficher les messages d'erreur ou de succès
+        // message d'erreur ou de succès
         if (isset($_SESSION['error'])) {
             echo '<p class="error">' . $_SESSION['error'] . '</p>';
             unset($_SESSION['error']);
@@ -108,6 +108,5 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 </body>
 </html>
 <?php
-// Fermer la connexion à la base de données
 $conn->close();
 ?>

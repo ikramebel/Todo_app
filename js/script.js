@@ -2,7 +2,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const taskList = document.getElementById('task-list');
     const addTaskForm = document.getElementById('add-task-form');
 
-    // Fonction utilitaire pour les requêtes AJAX
+    
     async function sendRequest(url, method, data = null) {
         const options = {
             method: method,

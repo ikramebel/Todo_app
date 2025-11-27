@@ -1,5 +1,5 @@
 <?php
-// Démarrer la session
+
 session_start();
 
 // Vérifier si l'utilisateur est connecté, sinon le rediriger vers la page de connexion
@@ -8,7 +8,7 @@ if (!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true) {
     exit;
 }
 
-// Inclure le fichier de connexion à la base de données
+
 require_once "db_connect.php";
 
 // Fonction pour récupérer les catégories de l'utilisateur
@@ -29,11 +29,11 @@ function get_user_categories($conn, $user_id) {
 
 $categories = get_user_categories($conn, $_SESSION["id"]);
 
-// Définir les variables et initialiser avec des valeurs vides
+// Définir les variables 
 $title = $description = $due_date = $category_id = "";
 $title_err = "";
 
-// Traitement des données du formulaire lors de la soumission
+
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     // Valider le titre
@@ -46,9 +46,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $category_id = $_POST["category_id"] ?? NULL;
     }
 
-    // Vérifier les erreurs avant d'insérer dans la base de données
+    
     if (empty($title_err)) {
-        // Préparer une instruction INSERT
+        
         $sql = "INSERT INTO tasks (user_id, category_id, title, description, due_date) VALUES (?, ?, ?, ?, ?)";
 
         if ($stmt = $conn->prepare($sql)) {
@@ -71,7 +71,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 echo "Oops! Quelque chose s'est mal passé. Veuillez réessayer plus tard.";
             }
 
-            // Fermer l'instruction
+        
             $stmt->close();
         }
     }

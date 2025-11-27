@@ -2,7 +2,7 @@
 // Démarrer la session
 session_start();
 
-// Vérifier si l'utilisateur est déjà connecté, si oui, le rediriger vers la page d'accueil
+// Vérifier si l'utilisateur est déjà connecté
 if (isset($_SESSION["loggedin"]) && $_SESSION["loggedin"] === true) {
     header("location: index.php");
     exit;
@@ -51,7 +51,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
                 // Vérifier si le nom d'utilisateur existe, si oui, vérifier le mot de passe
                 if ($stmt->num_rows == 1) {
-                    // Lier les variables de résultat
+                    
                     $stmt->bind_result($id, $username, $hashed_password);
                     if ($stmt->fetch() && $hashed_password !== null) {
                         if (password_verify($password, $hashed_password)) {
@@ -78,7 +78,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 echo "Oops! Quelque chose s'est mal passé. Veuillez réessayer plus tard.";
             }
 
-            // Fermer l'instruction
+            
             $stmt->close();
         }
     }

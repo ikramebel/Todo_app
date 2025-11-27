@@ -1,12 +1,12 @@
 :root {
-    --color-background: #f0f4f8; /* Fond très clair */
-    --color-text: #333333; /* Texte foncé */
-    --color-primary: #a29bfe; /* Pastel Violet/Lavande */
-    --color-secondary: #7bed9f; /* Pastel Vert/Menthe pour succès/complété */
-    --color-danger: #ff7979; /* Pastel Rouge/Corail pour danger/supprimer */
-    --color-card-bg: #ffffff; /* Fond de carte blanc */
-    --color-input-bg: #ffffff; /* Fond d'input blanc */
-    --color-border: #dfe6e9; /* Bordure très claire */
+    --color-background: #f0f4f8; 
+    --color-text: #333333; 
+    --color-primary: #a29bfe; 
+    --color-secondary: #7bed9f; 
+    --color-danger: #ff7979; 
+    --color-card-bg: #ffffff;
+    --color-input-bg: #ffffff; 
+    --color-border: #dfe6e9; 
     --color-shadow: rgba(0, 0, 0, 0.08);
 }
 
@@ -44,7 +44,7 @@ h2 {
     font-weight: 700;
 }
 
-/* --- Formulaires (Login, Register, Add Task) --- */
+
 .form-group {
     margin-bottom: 20px;
 }
@@ -97,11 +97,11 @@ textarea {
 
 .btn-primary {
     background-color: var(--color-primary);
-    color: var(--color-card-bg); /* Texte blanc sur couleur pastel */
+    color: var(--color-card-bg); 
 }
 
 .btn-primary:hover {
-    background-color: #8980f0; /* Teinte légèrement plus foncée */
+    background-color: #8980f0; 
 }
 
 .btn-danger {
@@ -122,7 +122,7 @@ textarea {
     background-color: #60d394;
 }
 
-/* Messages d'alerte */
+
 .alert, .success, .error {
     padding: 15px;
     margin-bottom: 20px;
@@ -139,11 +139,11 @@ textarea {
 
 .success {
     background-color: rgba(123, 237, 159, 0.1);
-    color: #4CAF50; /* Vert plus foncé pour la lisibilité */
+    color: #4CAF50; 
     border-color: var(--color-secondary);
 }
 
-/* Liens */
+
 a {
     color: var(--color-primary);
     text-decoration: none;
@@ -155,7 +155,7 @@ a:hover {
     text-decoration: underline;
 }
 
-/* --- Liste de Tâches (view_list.php) --- */
+
 .header-actions {
     display: flex;
     justify-content: space-between;
@@ -198,12 +198,12 @@ a:hover {
 
 .task-description {
     font-size: 14px;
-    color: #636e72; /* Gris moyen */
+    color: #636e72; 
 }
 
 .task-date {
     font-size: 12px;
-    color: #b2bec3; /* Gris clair */
+    color: #b2bec3; 
     margin-top: 5px;
 }
 
@@ -222,7 +222,7 @@ a:hover {
 .task-completed {
     opacity: 0.7;
     border-left-color: var(--color-secondary);
-    background-color: #f7f7f7; /* Fond légèrement grisé */
+    background-color: #f7f7f7; 
 }
 
 .task-completed .task-title {
@@ -230,7 +230,7 @@ a:hover {
     color: #4CAF50;
 }
 
-/* Responsive Design */
+
 @media (max-width: 600px) {
     .container {
         padding: 20px;

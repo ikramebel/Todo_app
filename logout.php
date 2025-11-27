@@ -1,5 +1,5 @@
 <?php
-// Démarrer la session
+
 session_start();
 
 // Détruire toutes les variables de session
