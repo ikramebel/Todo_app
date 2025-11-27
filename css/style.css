@@ -1,0 +1,250 @@
+:root {
+    --color-background: #f0f4f8; /* Fond très clair */
+    --color-text: #333333; /* Texte foncé */
+    --color-primary: #a29bfe; /* Pastel Violet/Lavande */
+    --color-secondary: #7bed9f; /* Pastel Vert/Menthe pour succès/complété */
+    --color-danger: #ff7979; /* Pastel Rouge/Corail pour danger/supprimer */
+    --color-card-bg: #ffffff; /* Fond de carte blanc */
+    --color-input-bg: #ffffff; /* Fond d'input blanc */
+    --color-border: #dfe6e9; /* Bordure très claire */
+    --color-shadow: rgba(0, 0, 0, 0.08);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--color-background);
+    color: var(--color-text);
+    line-height: 1.6;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 30px;
+}
+
+.container {
+    width: 100%;
+    max-width: 800px;
+    background-color: var(--color-card-bg);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px var(--color-shadow);
+}
+
+h2 {
+    color: var(--color-primary);
+    text-align: center;
+    margin-bottom: 25px;
+    font-weight: 700;
+}
+
+/* --- Formulaires (Login, Register, Add Task) --- */
+.form-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="date"],
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background-color: var(--color-input-bg);
+    color: var(--color-text);
+    font-size: 16px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+input:focus, textarea:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(162, 155, 254, 0.3);
+    outline: none;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 0.3s, transform 0.1s;
+}
+
+.btn-primary {
+    background-color: var(--color-primary);
+    color: var(--color-card-bg); /* Texte blanc sur couleur pastel */
+}
+
+.btn-primary:hover {
+    background-color: #8980f0; /* Teinte légèrement plus foncée */
+}
+
+.btn-danger {
+    background-color: var(--color-danger);
+    color: var(--color-card-bg);
+}
+
+.btn-danger:hover {
+    background-color: #ff6b6b;
+}
+
+.btn-success {
+    background-color: var(--color-secondary);
+    color: var(--color-text);
+}
+
+.btn-success:hover {
+    background-color: #60d394;
+}
+
+/* Messages d'alerte */
+.alert, .success, .error {
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    font-weight: 500;
+    border: 1px solid transparent;
+}
+
+.alert-danger, .error {
+    background-color: rgba(255, 121, 121, 0.1);
+    color: var(--color-danger);
+    border-color: var(--color-danger);
+}
+
+.success {
+    background-color: rgba(123, 237, 159, 0.1);
+    color: #4CAF50; /* Vert plus foncé pour la lisibilité */
+    border-color: var(--color-secondary);
+}
+
+/* Liens */
+a {
+    color: var(--color-primary);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+a:hover {
+    color: #8980f0;
+    text-decoration: underline;
+}
+
+/* --- Liste de Tâches (view_list.php) --- */
+.header-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.task-list {
+    list-style: none;
+    padding: 0;
+}
+
+.task-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--color-input-bg);
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    border-left: 6px solid var(--color-primary);
+    box-shadow: 0 2px 5px var(--color-shadow);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.task-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px var(--color-shadow);
+}
+
+.task-content {
+    flex-grow: 1;
+}
+
+.task-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.task-description {
+    font-size: 14px;
+    color: #636e72; /* Gris moyen */
+}
+
+.task-date {
+    font-size: 12px;
+    color: #b2bec3; /* Gris clair */
+    margin-top: 5px;
+}
+
+.task-actions {
+    display: flex;
+    gap: 10px;
+    margin-left: 20px;
+}
+
+.task-actions .btn {
+    padding: 8px 15px;
+    font-size: 14px;
+}
+
+/* Tâche Complétée */
+.task-completed {
+    opacity: 0.7;
+    border-left-color: var(--color-secondary);
+    background-color: #f7f7f7; /* Fond légèrement grisé */
+}
+
+.task-completed .task-title {
+    text-decoration: line-through;
+    color: #4CAF50;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+    .container {
+        padding: 20px;
+    }
+    .header-actions {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .task-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .task-actions {
+        margin-top: 10px;
+        margin-left: 0;
+    }
+}
